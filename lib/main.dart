@@ -1,0 +1,122 @@
+import 'package:flutter/material.dart';
+import 'dart:math';
+import 'package:google_fonts/google_fonts.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Flutter Demo',
+      theme: ThemeData(
+
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+      ),
+      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+    );
+  }
+}
+
+class MyHomePage extends StatefulWidget {
+  const MyHomePage({super.key, required this.title});
+  final String title;
+
+  @override
+  State<MyHomePage> createState() => _MyHomePageState();
+}
+
+class _MyHomePageState extends State<MyHomePage> {
+
+  int _counter = 0;
+  Color _backgroundColor = Colors.white;
+  String? _fontFamily;
+  final List<String> _googleFontFamilies = [
+    'Roboto',
+    'Lato',
+    'Oswald',
+    'Nunito',
+    'Montserrat',
+    'Poppins',
+    'Merriweather',
+    'Rubik',
+  ];
+
+  void _incrementCounter() {
+    final Random _random = Random();
+
+    setState(() {
+      _counter++;
+      _backgroundColor = Color.fromARGB(
+        _random.nextInt(256),
+        _random.nextInt(256),
+        _random.nextInt(256),
+        _random.nextInt(256),
+      );
+      _fontFamily = _googleFontFamilies[_random.nextInt(_googleFontFamilies.length)];
+    });
+    print(_counter);
+  }
+
+  @override
+  void initState() {
+  // TODO: implement initState
+  _counter = 1;
+  _fontFamily = _googleFontFamilies[0];
+  super.initState();
+  }
+
+  @override
+  void didChangeDependencies() {
+    // TODO: implement didChangeDependencies
+    super.didChangeDependencies();
+  } 
+
+  @override
+  void didUpdateWidget(covariant MyHomePage oldWidget) {
+    // TODO: implement didUpdateWidget
+    super.didUpdateWidget(oldWidget);
+  } 
+
+@override
+Widget build(BuildContext context) {
+  return Scaffold(
+    appBar: AppBar(
+      backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+      title: Text(widget.title),
+    ),
+    body: Container(
+      color: _backgroundColor,
+      child: Center(
+        child: DefaultTextStyle(
+          style: GoogleFonts.getFont(
+            _fontFamily ?? _googleFontFamilies[0],
+            fontSize: 24,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              const Text('You have pushed the button this many times:'),
+              Text(
+                '$_counter',
+                
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+    floatingActionButton: FloatingActionButton(
+      onPressed: _incrementCounter,
+      tooltip: 'Increment',
+      child: const Icon(Icons.add),
+    ),
+  );
+}
+
+}
